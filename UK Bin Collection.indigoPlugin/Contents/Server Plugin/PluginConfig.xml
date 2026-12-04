@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PluginConfig>
+    <Field id="showDebugInfo" type="checkbox" defaultValue="false">
+        <Label>Show debug information in log:</Label>
+        <Description>Enable detailed debug logging</Description>
+    </Field>
+    <Field id="simpleSeparator1" type="separator"/>
+    <Field id="infoLabel" type="label">
+        <Label>UK Bin Collection Data Plugin v1.2.3
+
+Based on UKBinCollectionData by robbrad
+https://github.com/robbrad/UKBinCollectionData
+
+Supports 300+ UK councils for bin collection schedule tracking.
+
+For a list of available councils and their requirements, visit:
+https://github.com/robbrad/UKBinCollectionData/wiki
+
+NOTE: Some councils require a Selenium server running. If your council
+needs Selenium, you must run it separately (typically in Docker).</Label>
+    </Field>
+</PluginConfig>

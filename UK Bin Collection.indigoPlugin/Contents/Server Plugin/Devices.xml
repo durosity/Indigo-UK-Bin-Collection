@@ -1,0 +1,139 @@
+<?xml version="1.0"?>
+<Devices>
+    <Device type="sensor" id="binCollection">
+        <Name>Bin Collection Schedule</Name>
+        <ConfigUI>
+            <Field id="councilName" type="textfield" defaultValue="">
+                <Label>Council Module Name:</Label>
+                <Description>Exact module name (e.g., NewcastleCityCouncil). Must be exact - no spaces, case-sensitive. Check the wiki for your council's module name.</Description>
+            </Field>
+            <Field id="councilUrl" type="textfield" defaultValue="">
+                <Label>Council URL:</Label>
+                <Description>The URL to your council's bin collection page. Check the wiki for the correct URL format.</Description>
+            </Field>
+            <Field id="postcode" type="textfield" defaultValue="">
+                <Label>Postcode (optional):</Label>
+                <Description>Your postcode if required by your council (e.g., "LS1 2JG" with space).</Description>
+            </Field>
+            <Field id="houseNumber" type="textfield" defaultValue="">
+                <Label>House Number/Name (optional):</Label>
+                <Description>House number or address as your council module expects it. Some councils need the number and street (e.g. "1 High Street"). Check the wiki.</Description>
+            </Field>
+            <Field id="uprn" type="textfield" defaultValue="">
+                <Label>UPRN (optional):</Label>
+                <Description>Your UPRN (Unique Property Reference Number) if required by your council. Find it at uprn.uk.</Description>
+            </Field>
+            <Field id="seleniumUrl" type="textfield" defaultValue="">
+                <Label>Selenium Server URL (optional):</Label>
+                <Description>URL to remote Selenium server if your council requires it (e.g., "http://localhost:4444"). Leave blank if not needed.</Description>
+            </Field>
+            <Field id="updateFrequency" type="menu" defaultValue="21600">
+                <Label>Update Frequency:</Label>
+                <List>
+                    <Option value="3600">Every Hour</Option>
+                    <Option value="7200">Every 2 Hours</Option>
+                    <Option value="21600">Every 6 Hours</Option>
+                    <Option value="43200">Every 12 Hours</Option>
+                    <Option value="86400">Once Daily</Option>
+                </List>
+            </Field>
+            <Field id="simpleSeparator1" type="separator"/>
+            <Field id="infoLabel" type="label">
+                <Label>Find available councils and required parameters at:
+https://github.com/robbrad/UKBinCollectionData/wiki
+
+IMPORTANT: Council Module Name must be EXACT (case-sensitive, no spaces)
+Examples:
+  • Newcastle upon Tyne → NewcastleCityCouncil
+  • Sheffield → SheffieldCityCouncil</Label>
+            </Field>
+        </ConfigUI>
+        <States>
+            <State id="lastUpdate">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Updated</TriggerLabel>
+                <ControlPageLabel>Last Updated</ControlPageLabel>
+            </State>
+            <State id="lastAttempt">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Update Attempt</TriggerLabel>
+                <ControlPageLabel>Last Attempt</ControlPageLabel>
+            </State>
+            <State id="lastError">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Error</TriggerLabel>
+                <ControlPageLabel>Last Error</ControlPageLabel>
+            </State>
+            <State id="consecutiveFailures">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Consecutive Failed Updates</TriggerLabel>
+                <ControlPageLabel>Failed Updates</ControlPageLabel>
+            </State>
+            <State id="dataStale">
+                <ValueType boolType="TrueFalse">Boolean</ValueType>
+                <TriggerLabel>Data Is Stale</TriggerLabel>
+                <ControlPageLabel>Data Stale</ControlPageLabel>
+            </State>
+            <State id="nextCollection">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Next Collection</TriggerLabel>
+                <ControlPageLabel>Next Collection</ControlPageLabel>
+            </State>
+            <State id="nextCollectionType">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Next Collection Type</TriggerLabel>
+                <ControlPageLabel>Next Collection Type</ControlPageLabel>
+            </State>
+            <State id="nextCollectionDays">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Days Until Next Collection</TriggerLabel>
+                <ControlPageLabel>Days Until Next Collection</ControlPageLabel>
+            </State>
+            <State id="collectionToday">
+                <ValueType boolType="OnOff">Boolean</ValueType>
+                <TriggerLabel>Collection Today</TriggerLabel>
+                <ControlPageLabel>Collection Today</ControlPageLabel>
+            </State>
+            <State id="collectionTomorrow">
+                <ValueType boolType="OnOff">Boolean</ValueType>
+                <TriggerLabel>Collection Tomorrow</TriggerLabel>
+                <ControlPageLabel>Collection Tomorrow</ControlPageLabel>
+            </State>
+            <State id="collectionCP">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Collection Control Page Status</TriggerLabel>
+                <ControlPageLabel>Collection Status</ControlPageLabel>
+            </State>
+            <State id="manualBinStatus">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Manual Bin Status</TriggerLabel>
+                <ControlPageLabel>Manual Status</ControlPageLabel>
+            </State>
+            <State id="lastTrackedCollection">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Tracked Collection</TriggerLabel>
+                <ControlPageLabel>Last Tracked</ControlPageLabel>
+            </State>
+            <State id="controlPageLine1">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Control Page Line 1</TriggerLabel>
+                <ControlPageLabel>CP Line 1</ControlPageLabel>
+            </State>
+            <State id="controlPageLine2">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Control Page Line 2</TriggerLabel>
+                <ControlPageLabel>CP Line 2</ControlPageLabel>
+            </State>
+            <State id="controlPageLine3">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Control Page Line 3</TriggerLabel>
+                <ControlPageLabel>CP Line 3</ControlPageLabel>
+            </State>
+            <State id="allCollections">
+                <ValueType>String</ValueType>
+                <TriggerLabel>All Collections (JSON)</TriggerLabel>
+                <ControlPageLabel>All Collections</ControlPageLabel>
+            </State>
+        </States>
+    </Device>
+</Devices>

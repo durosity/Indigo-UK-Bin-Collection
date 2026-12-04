@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Actions>
+    <Action id="cycleBinStatus" deviceFilter="self">
+        <Name>Cycle Bin Status</Name>
+        <CallbackMethod>cycleBinStatus</CallbackMethod>
+    </Action>
+    
+    <Action id="markBinPutOut" deviceFilter="self">
+        <Name>Mark Bin as Put Out</Name>
+        <CallbackMethod>markBinPutOut</CallbackMethod>
+    </Action>
+    
+    <Action id="markBinCollected" deviceFilter="self">
+        <Name>Mark Bin as Collected</Name>
+        <CallbackMethod>markBinCollected</CallbackMethod>
+    </Action>
+    
+    <Action id="markBinReturned" deviceFilter="self">
+        <Name>Mark Bin as Put Away</Name>
+        <CallbackMethod>markBinReturned</CallbackMethod>
+    </Action>
+    
+    <Action id="resetBinStatus" deviceFilter="self">
+        <Name>Reset Bin Status to Automatic</Name>
+        <CallbackMethod>resetBinStatus</CallbackMethod>
+    </Action>
+</Actions>
